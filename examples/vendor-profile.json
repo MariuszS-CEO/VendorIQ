@@ -1,0 +1,44 @@
+{
+  "ref": "EX-001",
+  "name": "Example Telemetry Ltd (fictional)",
+  "service": "Product analytics SDK",
+  "category": "Analytics",
+  "criticality": {
+    "business_impact": 3,
+    "data_classification": "confidential",
+    "data_volume": "lt_1m",
+    "integration": "api",
+    "substitutability": "moderate"
+  },
+  "locations": { "hq": "XA", "processing": ["XA", "XC"], "subprocessors": ["XG"] },
+  "privacy": {
+    "data_categories": ["contact", "location"],
+    "has_dpa": true,
+    "transfer_mechanism": "scc",
+    "retention_defined": false,
+    "breach_notice_hours": 72,
+    "subprocessors_disclosed": true,
+    "sells_or_shares": false
+  },
+  "contract": {
+    "status": "executed",
+    "renewal_date": "2027-02-15",
+    "review_status": "in_review",
+    "last_reviewed": "2026-03-01",
+    "clauses": ["security_requirements", "breach_notification", "data_protection_addendum", "liability_cap"]
+  },
+  "controls": {
+    "access_control": "implemented",
+    "vulnerability_management": "partial",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "partial",
+    "business_continuity": "partial",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "partial",
+    "privacy_program": "missing"
+  },
+  "assurance": { "soc2_type2_date": "2026-06-30", "questionnaire_completed": "2026-09-10" },
+  "findings": { "critical": 0, "high": 1, "medium": 3, "low": 2 }
+}

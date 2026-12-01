@@ -1,0 +1,1074 @@
+{
+ "notice": "Brightpath Cloud (sample) is a fictional organisation. Every vendor, person, jurisdiction and figure in this file is invented for demonstration. Scores use the VendorIQ internal methodology; they are not an audit opinion, certification or legal advice.",
+ "date_convention": "Dates are relative to the load date: '-30d' is 30 days before, '+45d' is 45 days after.",
+ "tenant": {
+  "slug": "brightpath",
+  "name": "Brightpath Cloud (sample)",
+  "home_jurisdiction": "XA"
+ },
+ "sample_password": "VendorIQ-Demo-2026!",
+ "users": [
+  {
+   "email": "admin@brightpath.example",
+   "display_name": "Sample Admin",
+   "role": "admin"
+  },
+  {
+   "email": "cro@brightpath.example",
+   "display_name": "Sample Chief Risk Officer",
+   "role": "risk_manager"
+  },
+  {
+   "email": "analyst@brightpath.example",
+   "display_name": "Sample TPRM Analyst",
+   "role": "analyst"
+  },
+  {
+   "email": "exec@brightpath.example",
+   "display_name": "Sample Executive Viewer",
+   "role": "executive"
+  }
+ ],
+ "vendors": [
+  {
+   "ref": "V-001",
+   "name": "Lumicrest Hosting",
+   "service": "Cloud infrastructure (IaaS) for the production platform",
+   "category": "Infrastructure",
+   "business_owner": "VP Platform Engineering",
+   "status": "active",
+   "criticality": {
+    "business_impact": 5,
+    "data_classification": "restricted",
+    "data_volume": "gt_1m",
+    "integration": "network",
+    "substitutability": "hard"
+   },
+   "locations": {
+    "hq": "XA",
+    "processing": [
+     "XA",
+     "XB"
+    ],
+    "subprocessors": [
+     "XE"
+    ]
+   },
+   "privacy": {
+    "data_categories": [
+     "contact",
+     "account",
+     "financial"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "not_required",
+    "retention_defined": true,
+    "breach_notice_hours": 48,
+    "subprocessors_disclosed": true
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-700d",
+    "renewal_date": "+300d",
+    "review_status": "approved",
+    "last_reviewed": "-60d",
+    "reviewer": "Legal - Commercial",
+    "clauses": [
+     "security_requirements",
+     "breach_notification",
+     "data_protection_addendum",
+     "right_to_audit",
+     "termination_assistance",
+     "subprocessor_approval",
+     "liability_cap",
+     "cyber_insurance"
+    ]
+   },
+   "controls": {
+    "access_control": "implemented",
+    "vulnerability_management": "implemented",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "partial",
+    "business_continuity": "implemented",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "implemented",
+    "privacy_program": "implemented"
+   },
+   "assurance": {
+    "soc2_type2_date": "-120d",
+    "iso27001_valid_until": "+400d",
+    "pentest_date": "-90d",
+    "questionnaire_completed": "-30d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 4
+   },
+   "previous": {
+    "assessed": "-200d",
+    "changes": {
+     "controls.access_control": "partial",
+     "findings.critical": 1,
+     "findings.high": 3,
+     "assurance.questionnaire_completed": "-200d"
+    },
+    "note": "Q2 assessment: MFA gap on the provider console and an open critical finding."
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-002",
+   "name": "Ardenvale Payroll",
+   "service": "Payroll and HR administration",
+   "category": "HR & Payroll",
+   "business_owner": "Chief People Officer",
+   "status": "active",
+   "criticality": {
+    "business_impact": 4,
+    "data_classification": "restricted",
+    "data_volume": "lt_10k",
+    "integration": "api",
+    "substitutability": "moderate"
+   },
+   "locations": {
+    "hq": "XA",
+    "processing": [
+     "XC"
+    ],
+    "subprocessors": []
+   },
+   "privacy": {
+    "data_categories": [
+     "employee_hr",
+     "government_id",
+     "financial"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "scc",
+    "retention_defined": true,
+    "breach_notice_hours": 72,
+    "subprocessors_disclosed": true
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-1050d",
+    "renewal_date": "+45d",
+    "review_status": "in_review",
+    "last_reviewed": "-300d",
+    "reviewer": "Legal - Employment",
+    "clauses": [
+     "security_requirements",
+     "breach_notification",
+     "data_protection_addendum",
+     "termination_assistance",
+     "subprocessor_approval",
+     "liability_cap"
+    ]
+   },
+   "controls": {
+    "access_control": "implemented",
+    "vulnerability_management": "partial",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "implemented",
+    "business_continuity": "partial",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "implemented",
+    "privacy_program": "implemented"
+   },
+   "assurance": {
+    "soc2_type2_date": "-200d",
+    "questionnaire_completed": "-90d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 1,
+    "medium": 3,
+    "low": 1
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-003",
+   "name": "Halverine Health Benefits",
+   "service": "Employee health benefits administration",
+   "category": "HR & Payroll",
+   "business_owner": "Chief People Officer",
+   "status": "active",
+   "criticality": {
+    "business_impact": 3,
+    "data_classification": "restricted",
+    "data_volume": "lt_10k",
+    "integration": "sso",
+    "substitutability": "moderate"
+   },
+   "locations": {
+    "hq": "XB",
+    "processing": [
+     "XB",
+     "XD"
+    ],
+    "subprocessors": []
+   },
+   "privacy": {
+    "data_categories": [
+     "employee_hr",
+     "health",
+     "government_id"
+    ],
+    "has_dpa": false,
+    "transfer_mechanism": "none",
+    "retention_defined": false,
+    "breach_notice_hours": null,
+    "subprocessors_disclosed": false
+   },
+   "contract": {
+    "status": "in_negotiation",
+    "effective_date": null,
+    "renewal_date": "+30d",
+    "review_status": "changes_requested",
+    "last_reviewed": "-20d",
+    "reviewer": "Legal - Privacy",
+    "clauses": [
+     "security_requirements",
+     "liability_cap"
+    ]
+   },
+   "controls": {
+    "access_control": "partial",
+    "vulnerability_management": "implemented",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "partial",
+    "business_continuity": "missing",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "missing",
+    "privacy_program": "partial"
+   },
+   "assurance": {
+    "questionnaire_completed": "-400d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 2,
+    "medium": 4,
+    "low": 0
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-004",
+   "name": "Quillmere Payments",
+   "service": "Card payment processing and payouts",
+   "category": "Payments",
+   "business_owner": "Chief Financial Officer",
+   "status": "active",
+   "criticality": {
+    "business_impact": 5,
+    "data_classification": "restricted",
+    "data_volume": "gt_1m",
+    "integration": "api",
+    "substitutability": "hard"
+   },
+   "locations": {
+    "hq": "XA",
+    "processing": [
+     "XA",
+     "XE"
+    ],
+    "subprocessors": []
+   },
+   "privacy": {
+    "data_categories": [
+     "contact",
+     "financial"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "not_required",
+    "retention_defined": true,
+    "breach_notice_hours": 24,
+    "subprocessors_disclosed": true
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-400d",
+    "renewal_date": "+330d",
+    "review_status": "approved",
+    "last_reviewed": "-25d",
+    "reviewer": "Legal - Commercial",
+    "clauses": [
+     "security_requirements",
+     "breach_notification",
+     "data_protection_addendum",
+     "right_to_audit",
+     "termination_assistance",
+     "subprocessor_approval",
+     "liability_cap",
+     "cyber_insurance"
+    ]
+   },
+   "controls": {
+    "access_control": "implemented",
+    "vulnerability_management": "implemented",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "implemented",
+    "business_continuity": "implemented",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "implemented",
+    "privacy_program": "implemented"
+   },
+   "assurance": {
+    "soc2_type2_date": "-60d",
+    "iso27001_valid_until": "+500d",
+    "pentest_date": "-45d",
+    "questionnaire_completed": "-25d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 2
+   },
+   "previous": {
+    "assessed": "-210d",
+    "changes": {
+     "contract.review_status": "in_review",
+     "contract.last_reviewed": "-420d",
+     "contract.clauses": [
+      "security_requirements",
+      "breach_notification",
+      "data_protection_addendum",
+      "subprocessor_approval",
+      "liability_cap",
+      "cyber_insurance"
+     ],
+     "controls.logging_monitoring": "partial"
+    },
+    "note": "Prior contract lacked audit and exit clauses; renegotiated at renewal."
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-005",
+   "name": "Fernwick Support Desk",
+   "service": "Customer support ticketing and chat",
+   "category": "Customer Operations",
+   "business_owner": "VP Customer Success",
+   "status": "active",
+   "criticality": {
+    "business_impact": 3,
+    "data_classification": "confidential",
+    "data_volume": "lt_1m",
+    "integration": "api",
+    "substitutability": "easy"
+   },
+   "locations": {
+    "hq": "XC",
+    "processing": [
+     "XC",
+     "XG"
+    ],
+    "subprocessors": [
+     "XF"
+    ]
+   },
+   "privacy": {
+    "data_categories": [
+     "contact",
+     "account"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "none",
+    "retention_defined": true,
+    "breach_notice_hours": 96,
+    "subprocessors_disclosed": true
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-340d",
+    "renewal_date": "+20d",
+    "review_status": "not_started",
+    "last_reviewed": "-380d",
+    "reviewer": null,
+    "clauses": [
+     "security_requirements",
+     "breach_notification",
+     "data_protection_addendum",
+     "termination_assistance",
+     "liability_cap"
+    ]
+   },
+   "controls": {
+    "access_control": "partial",
+    "vulnerability_management": "partial",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "partial",
+    "business_continuity": "implemented",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "missing",
+    "privacy_program": "implemented"
+   },
+   "assurance": {
+    "soc2_type2_date": "-300d",
+    "questionnaire_completed": "-150d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 1,
+    "medium": 5,
+    "low": 3
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-006",
+   "name": "Meridale Analytics",
+   "service": "Marketing attribution and audience analytics",
+   "category": "Marketing",
+   "business_owner": "Chief Marketing Officer",
+   "status": "active",
+   "criticality": {
+    "business_impact": 2,
+    "data_classification": "confidential",
+    "data_volume": "gt_1m",
+    "integration": "api",
+    "substitutability": "easy"
+   },
+   "locations": {
+    "hq": "XG",
+    "processing": [
+     "XG",
+     "XF"
+    ],
+    "subprocessors": []
+   },
+   "privacy": {
+    "data_categories": [
+     "contact",
+     "location"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "scc",
+    "retention_defined": false,
+    "breach_notice_hours": 72,
+    "subprocessors_disclosed": false,
+    "sells_or_shares": true
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-500d",
+    "renewal_date": "+140d",
+    "review_status": "in_review",
+    "last_reviewed": "-200d",
+    "reviewer": "Legal - Privacy",
+    "clauses": [
+     "data_protection_addendum",
+     "breach_notification",
+     "liability_cap"
+    ]
+   },
+   "controls": {
+    "access_control": "partial",
+    "vulnerability_management": "missing",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "missing",
+    "business_continuity": "partial",
+    "secure_development": "partial",
+    "governance": "implemented",
+    "subprocessor_management": "missing",
+    "privacy_program": "partial"
+   },
+   "assurance": {
+    "questionnaire_completed": "-160d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 1
+   },
+   "previous": {
+    "assessed": "-160d",
+    "changes": {
+     "findings.high": 0,
+     "privacy.sells_or_shares": false
+    },
+    "note": "Vendor disclosed a new data-sharing programme after the first assessment."
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-007",
+   "name": "Tesselane CRM",
+   "service": "Sales CRM and pipeline management",
+   "category": "Sales",
+   "business_owner": "Chief Revenue Officer",
+   "status": "active",
+   "criticality": {
+    "business_impact": 4,
+    "data_classification": "confidential",
+    "data_volume": "lt_1m",
+    "integration": "sso",
+    "substitutability": "hard"
+   },
+   "locations": {
+    "hq": "XA",
+    "processing": [
+     "XA",
+     "XB"
+    ],
+    "subprocessors": [
+     "XB"
+    ]
+   },
+   "privacy": {
+    "data_categories": [
+     "contact"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "not_required",
+    "retention_defined": true,
+    "breach_notice_hours": 48,
+    "subprocessors_disclosed": true
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-600d",
+    "renewal_date": "+220d",
+    "review_status": "approved",
+    "last_reviewed": "-100d",
+    "reviewer": "Legal - Commercial",
+    "clauses": [
+     "security_requirements",
+     "breach_notification",
+     "data_protection_addendum",
+     "right_to_audit",
+     "termination_assistance",
+     "subprocessor_approval",
+     "liability_cap"
+    ]
+   },
+   "controls": {
+    "access_control": "implemented",
+    "vulnerability_management": "implemented",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "implemented",
+    "business_continuity": "implemented",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "implemented",
+    "privacy_program": "implemented"
+   },
+   "assurance": {
+    "iso27001_valid_until": "+250d",
+    "soc2_type2_date": "-150d",
+    "questionnaire_completed": "-100d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 3
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-008",
+   "name": "Brambleton Mail",
+   "service": "Transactional and marketing email delivery",
+   "category": "Marketing",
+   "business_owner": "Chief Marketing Officer",
+   "status": "active",
+   "criticality": {
+    "business_impact": 2,
+    "data_classification": "confidential",
+    "data_volume": "lt_1m",
+    "integration": "api",
+    "substitutability": "easy"
+   },
+   "locations": {
+    "hq": "XB",
+    "processing": [
+     "XB"
+    ],
+    "subprocessors": []
+   },
+   "privacy": {
+    "data_categories": [
+     "contact"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "not_required",
+    "retention_defined": true,
+    "breach_notice_hours": 72,
+    "subprocessors_disclosed": true
+   },
+   "contract": {
+    "status": "expired",
+    "effective_date": "-760d",
+    "renewal_date": "-30d",
+    "review_status": "in_review",
+    "last_reviewed": "-400d",
+    "reviewer": "Procurement",
+    "clauses": [
+     "security_requirements",
+     "breach_notification",
+     "data_protection_addendum",
+     "termination_assistance",
+     "subprocessor_approval",
+     "liability_cap",
+     "cyber_insurance"
+    ]
+   },
+   "controls": {
+    "access_control": "implemented",
+    "vulnerability_management": "partial",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "implemented",
+    "business_continuity": "implemented",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "implemented",
+    "privacy_program": "implemented"
+   },
+   "assurance": {
+    "soc2_type2_date": "-380d",
+    "questionnaire_completed": "-380d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 2,
+    "low": 2
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-009",
+   "name": "Corvale Identity",
+   "service": "Workforce single sign-on and directory",
+   "category": "Security",
+   "business_owner": "Chief Information Security Officer",
+   "status": "active",
+   "criticality": {
+    "business_impact": 5,
+    "data_classification": "restricted",
+    "data_volume": "lt_100k",
+    "integration": "network",
+    "substitutability": "hard"
+   },
+   "locations": {
+    "hq": "XE",
+    "processing": [
+     "XE",
+     "XA"
+    ],
+    "subprocessors": []
+   },
+   "privacy": {
+    "data_categories": [
+     "account",
+     "employee_hr"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "not_required",
+    "retention_defined": true,
+    "breach_notice_hours": 24,
+    "subprocessors_disclosed": true
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-450d",
+    "renewal_date": "+280d",
+    "review_status": "approved",
+    "last_reviewed": "-90d",
+    "reviewer": "Legal - Commercial",
+    "clauses": [
+     "security_requirements",
+     "breach_notification",
+     "data_protection_addendum",
+     "right_to_audit",
+     "termination_assistance",
+     "subprocessor_approval",
+     "liability_cap",
+     "cyber_insurance"
+    ]
+   },
+   "controls": {
+    "access_control": "implemented",
+    "vulnerability_management": "partial",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "implemented",
+    "business_continuity": "implemented",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "implemented",
+    "privacy_program": "implemented"
+   },
+   "assurance": {
+    "soc2_type2_date": "-100d",
+    "pentest_date": "-120d",
+    "questionnaire_completed": "-14d"
+   },
+   "findings": {
+    "critical": 1,
+    "high": 1,
+    "medium": 0,
+    "low": 1
+   },
+   "previous": {
+    "assessed": "-180d",
+    "changes": {
+     "findings.critical": 0,
+     "findings.high": 0,
+     "controls.vulnerability_management": "implemented"
+    },
+    "note": "New critical finding: token-signing key rotation gap reported by the vendor."
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-010",
+   "name": "Kestrow Logistics",
+   "service": "Order fulfilment and shipping",
+   "category": "Operations",
+   "business_owner": "Chief Operating Officer",
+   "status": "active",
+   "criticality": {
+    "business_impact": 3,
+    "data_classification": "confidential",
+    "data_volume": "lt_1m",
+    "integration": "api",
+    "substitutability": "moderate"
+   },
+   "locations": {
+    "hq": "XD",
+    "processing": [
+     "XD"
+    ],
+    "subprocessors": []
+   },
+   "privacy": {
+    "data_categories": [
+     "contact",
+     "location"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "none",
+    "retention_defined": true,
+    "breach_notice_hours": 72,
+    "subprocessors_disclosed": true
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-290d",
+    "renewal_date": "+75d",
+    "review_status": "approved",
+    "last_reviewed": "-30d",
+    "reviewer": "Procurement",
+    "clauses": [
+     "security_requirements",
+     "breach_notification",
+     "data_protection_addendum",
+     "termination_assistance",
+     "subprocessor_approval",
+     "liability_cap"
+    ]
+   },
+   "controls": {
+    "access_control": "implemented",
+    "vulnerability_management": "partial",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "partial",
+    "business_continuity": "partial",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "implemented",
+    "privacy_program": "implemented"
+   },
+   "assurance": {
+    "questionnaire_completed": "-120d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 3,
+    "low": 2
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-011",
+   "name": "Pinmarsh Legal Ops",
+   "service": "Contract lifecycle management",
+   "category": "Legal",
+   "business_owner": "General Counsel",
+   "status": "active",
+   "criticality": {
+    "business_impact": 2,
+    "data_classification": "confidential",
+    "data_volume": "lt_10k",
+    "integration": "sso",
+    "substitutability": "easy"
+   },
+   "locations": {
+    "hq": "XA",
+    "processing": [
+     "XA"
+    ],
+    "subprocessors": []
+   },
+   "privacy": {
+    "data_categories": [
+     "contact"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "not_required",
+    "retention_defined": true,
+    "breach_notice_hours": 48,
+    "subprocessors_disclosed": true
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-200d",
+    "renewal_date": "+165d",
+    "review_status": "approved",
+    "last_reviewed": "-200d",
+    "reviewer": "Legal - Commercial",
+    "clauses": [
+     "security_requirements",
+     "breach_notification",
+     "data_protection_addendum",
+     "right_to_audit",
+     "termination_assistance",
+     "subprocessor_approval",
+     "liability_cap"
+    ]
+   },
+   "controls": {
+    "access_control": "implemented",
+    "vulnerability_management": "implemented",
+    "incident_response": "implemented",
+    "encryption": "implemented",
+    "logging_monitoring": "implemented",
+    "business_continuity": "implemented",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "implemented",
+    "privacy_program": "partial"
+   },
+   "assurance": {
+    "soc2_type2_date": "-180d",
+    "questionnaire_completed": "-200d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-012",
+   "name": "Drovask Dev Studio",
+   "service": "Outsourced mobile app development",
+   "category": "Engineering",
+   "business_owner": "VP Platform Engineering",
+   "status": "active",
+   "criticality": {
+    "business_impact": 4,
+    "data_classification": "confidential",
+    "data_volume": "lt_10k",
+    "integration": "network",
+    "substitutability": "moderate"
+   },
+   "locations": {
+    "hq": "XK",
+    "processing": [
+     "XK"
+    ],
+    "subprocessors": []
+   },
+   "privacy": {
+    "data_categories": [
+     "account"
+    ],
+    "has_dpa": false,
+    "transfer_mechanism": "none",
+    "retention_defined": false,
+    "breach_notice_hours": null,
+    "subprocessors_disclosed": false
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-320d",
+    "renewal_date": "+60d",
+    "review_status": "not_started",
+    "last_reviewed": null,
+    "reviewer": null,
+    "clauses": [
+     "liability_cap"
+    ]
+   },
+   "controls": {
+    "access_control": "missing",
+    "vulnerability_management": "partial",
+    "incident_response": "partial",
+    "encryption": "partial",
+    "logging_monitoring": "missing",
+    "business_continuity": "partial",
+    "secure_development": "partial",
+    "governance": "partial",
+    "subprocessor_management": "not_assessed",
+    "privacy_program": "missing"
+   },
+   "assurance": {
+    "questionnaire_completed": "-320d"
+   },
+   "findings": {
+    "critical": 1,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+   },
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-013",
+   "name": "Juniperra Office Supply",
+   "service": "Office supplies and furniture",
+   "category": "Facilities",
+   "business_owner": "Facilities Manager",
+   "status": "active",
+   "criticality": {
+    "business_impact": 1,
+    "data_classification": "public",
+    "data_volume": "none",
+    "integration": "none",
+    "substitutability": "easy"
+   },
+   "locations": {
+    "hq": "XA",
+    "processing": [],
+    "subprocessors": []
+   },
+   "privacy": {},
+   "contract": {
+    "status": "executed",
+    "effective_date": "-800d",
+    "renewal_date": "+40d",
+    "review_status": "approved",
+    "last_reviewed": "-120d",
+    "reviewer": "Procurement",
+    "clauses": [
+     "liability_cap",
+     "termination_assistance"
+    ]
+   },
+   "controls": {
+    "access_control": "not_assessed",
+    "vulnerability_management": "not_assessed",
+    "incident_response": "not_assessed",
+    "encryption": "not_assessed",
+    "logging_monitoring": "not_assessed",
+    "business_continuity": "not_assessed",
+    "secure_development": "not_assessed",
+    "governance": "not_assessed",
+    "subprocessor_management": "not_assessed",
+    "privacy_program": "not_assessed"
+   },
+   "assurance": {},
+   "findings": {},
+   "assessed": "-2d"
+  },
+  {
+   "ref": "V-014",
+   "name": "Sablewick Voice",
+   "service": "Contact-centre telephony and call recording",
+   "category": "Customer Operations",
+   "business_owner": "VP Customer Success",
+   "status": "active",
+   "criticality": {
+    "business_impact": 3,
+    "data_classification": "confidential",
+    "data_volume": "lt_1m",
+    "integration": "api",
+    "substitutability": "moderate"
+   },
+   "locations": {
+    "hq": "XE",
+    "processing": [
+     "XE",
+     "XG"
+    ],
+    "subprocessors": []
+   },
+   "privacy": {
+    "data_categories": [
+     "contact",
+     "biometric"
+    ],
+    "has_dpa": true,
+    "transfer_mechanism": "scc",
+    "retention_defined": true,
+    "breach_notice_hours": 72,
+    "subprocessors_disclosed": true
+   },
+   "contract": {
+    "status": "executed",
+    "effective_date": "-640d",
+    "renewal_date": "+88d",
+    "review_status": "in_review",
+    "last_reviewed": "-150d",
+    "reviewer": "Legal - Privacy",
+    "clauses": [
+     "security_requirements",
+     "breach_notification",
+     "data_protection_addendum",
+     "termination_assistance",
+     "liability_cap",
+     "cyber_insurance"
+    ]
+   },
+   "controls": {
+    "access_control": "partial",
+    "vulnerability_management": "implemented",
+    "incident_response": "implemented",
+    "encryption": "partial",
+    "logging_monitoring": "implemented",
+    "business_continuity": "implemented",
+    "secure_development": "implemented",
+    "governance": "implemented",
+    "subprocessor_management": "implemented",
+    "privacy_program": "partial"
+   },
+   "assurance": {
+    "soc2_type2_date": "-650d",
+    "questionnaire_completed": "-150d"
+   },
+   "findings": {
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 0
+   },
+   "assessed": "-2d"
+  }
+ ]
+}

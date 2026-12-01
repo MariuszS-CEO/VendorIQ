@@ -1,0 +1,29 @@
+{
+  "id": "vendoriq-sample-jurisdictions",
+  "version": "2026.1-sample",
+  "notice": "Illustrative sample data for the demo. Every jurisdiction below is fictional and uses an ISO 3166 user-assigned code (XA-XZ). Scores are stylised and are not a rating of any real country, a live geopolitical feed, or an extract from a commercial index. Replace this file with your organisation's approved country-risk source (VIQ_COUNTRY_TABLE).",
+  "dimensions": {
+    "rule_of_law": { "weight": 0.25, "label": "Rule of law and contract enforceability" },
+    "data_protection": { "weight": 0.30, "label": "Data protection regime gap" },
+    "government_access": { "weight": 0.25, "label": "Government access to data" },
+    "stability": { "weight": 0.20, "label": "Political and operational stability" }
+  },
+  "jurisdictions": [
+    { "code": "XA", "name": "Aurelia", "region": "Northern Union", "regime": "comprehensive", "restricted": false,
+      "scores": { "rule_of_law": 10, "data_protection": 5, "government_access": 20, "stability": 10 } },
+    { "code": "XB", "name": "Borealis", "region": "Northern Union", "regime": "comprehensive", "restricted": false,
+      "scores": { "rule_of_law": 15, "data_protection": 10, "government_access": 25, "stability": 15 } },
+    { "code": "XC", "name": "Calvera", "region": "Western Seaboard", "regime": "partial", "restricted": false,
+      "scores": { "rule_of_law": 20, "data_protection": 40, "government_access": 45, "stability": 15 } },
+    { "code": "XD", "name": "Dravenia", "region": "Central Plateau", "regime": "partial", "restricted": false,
+      "scores": { "rule_of_law": 45, "data_protection": 50, "government_access": 50, "stability": 40 } },
+    { "code": "XE", "name": "Eastmarch", "region": "Eastern Reach", "regime": "comprehensive", "restricted": false,
+      "scores": { "rule_of_law": 30, "data_protection": 20, "government_access": 35, "stability": 30 } },
+    { "code": "XF", "name": "Fennmoor", "region": "Southern Isles", "regime": "none", "restricted": false,
+      "scores": { "rule_of_law": 55, "data_protection": 85, "government_access": 60, "stability": 45 } },
+    { "code": "XG", "name": "Galdoria", "region": "Eastern Reach", "regime": "partial", "restricted": false,
+      "scores": { "rule_of_law": 60, "data_protection": 55, "government_access": 75, "stability": 55 } },
+    { "code": "XK", "name": "Korvath", "region": "Outer Territories", "regime": "none", "restricted": true,
+      "scores": { "rule_of_law": 85, "data_protection": 90, "government_access": 95, "stability": 80 } }
+  ]
+}

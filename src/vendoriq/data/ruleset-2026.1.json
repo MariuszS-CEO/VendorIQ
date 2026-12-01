@@ -1,0 +1,197 @@
+{
+  "id": "vendoriq-core",
+  "version": "2026.1",
+  "effective": "2026-10-01",
+  "description": "VendorIQ internal third-party risk model. A product methodology for prioritising vendor risk, not an official standard, an audit opinion, a certification or legal advice.",
+  "defaults": { "home_jurisdiction": "XA" },
+  "model": {
+    "criticality": {
+      "weights": { "business_impact": 0.30, "data_classification": 0.30, "integration": 0.15, "substitutability": 0.15, "data_volume": 0.10 },
+      "scales": {
+        "business_impact": { "1": 0, "2": 25, "3": 50, "4": 75, "5": 100 },
+        "data_classification": { "public": 0, "internal": 25, "confidential": 60, "restricted": 100 },
+        "integration": { "none": 0, "sso": 30, "api": 60, "network": 100 },
+        "substitutability": { "easy": 0, "moderate": 50, "hard": 100 },
+        "data_volume": { "none": 0, "lt_10k": 25, "lt_100k": 50, "lt_1m": 75, "gt_1m": 100 }
+      }
+    },
+    "country": { "max_weight": 0.7, "mean_weight": 0.3 },
+    "privacy": {
+      "category_scores": {
+        "contact": 20, "account": 40, "employee_hr": 50, "location": 55, "financial": 60,
+        "government_id": 75, "health": 90, "biometric": 95, "children": 95
+      },
+      "special_categories": ["health", "biometric", "children"],
+      "breadth_points_per_extra_category": 5,
+      "exposure_weights": { "categories": 0.60, "volume": 0.25, "cross_border": 0.15 },
+      "safeguard_points": {
+        "no_dpa": 30, "no_transfer_mechanism": 25, "breach_notice_over_limit": 15,
+        "retention_undefined": 10, "subprocessors_undisclosed": 10, "sells_or_shares": 10
+      },
+      "breach_notice_limit_hours": 72,
+      "combine": { "exposure": 0.5, "safeguards": 0.5 }
+    },
+    "contract": {
+      "status_points": { "executed": 0, "in_negotiation": 30, "expired": 60, "none": 80 },
+      "clause_points": {
+        "security_requirements": 12, "breach_notification": 12, "data_protection_addendum": 12,
+        "right_to_audit": 10, "termination_assistance": 8, "subprocessor_approval": 6,
+        "liability_cap": 6, "cyber_insurance": 4
+      },
+      "review_overdue_days": 365,
+      "review_overdue_points": 10
+    },
+    "controls": {
+      "domain_weights": {
+        "access_control": 15, "vulnerability_management": 12, "incident_response": 12,
+        "encryption": 10, "logging_monitoring": 10, "business_continuity": 10,
+        "secure_development": 8, "governance": 8, "subprocessor_management": 8, "privacy_program": 7
+      },
+      "status_gap": { "implemented": 0.0, "partial": 0.5, "missing": 1.0, "not_assessed": 1.0 }
+    },
+    "inherent": { "criticality": 0.40, "privacy_exposure": 0.35, "country": 0.25 },
+    "safeguard_gap": { "controls": 0.50, "privacy": 0.25, "contract": 0.25 },
+    "residual": { "floor_ratio": 0.35 },
+    "likelihood": { "safeguard_gap": 0.60, "country": 0.25, "findings": 0.15 },
+    "findings_pressure": { "critical": 25, "high": 10, "medium": 3, "low": 0 },
+    "ratings": [
+      { "min": 65, "rating": "critical" },
+      { "min": 45, "rating": "high" },
+      { "min": 25, "rating": "medium" },
+      { "min": 0, "rating": "low" }
+    ],
+    "tiers": [
+      { "min": 70, "tier": 1, "label": "Tier 1 - Critical" },
+      { "min": 50, "tier": 2, "label": "Tier 2 - High" },
+      { "min": 30, "tier": 3, "label": "Tier 3 - Moderate" },
+      { "min": 0, "tier": 4, "label": "Tier 4 - Low" }
+    ],
+    "reassessment_days": { "1": 180, "2": 365, "3": 730, "4": 1095 }
+  },
+  "rules": [
+    {
+      "id": "CRI-001", "title": "Restricted data with network-level access", "target": "criticality",
+      "when": { "all": [
+        { "fact": "criticality.data_classification", "op": "eq", "value": "restricted" },
+        { "fact": "criticality.integration", "op": "eq", "value": "network" } ] },
+      "effect": { "type": "floor", "points": 75 },
+      "rationale": "A vendor that holds restricted data and has network-level access to our environment is Tier 1 regardless of business impact."
+    },
+    {
+      "id": "CRY-001", "title": "Processing in a restricted jurisdiction (sample table)", "target": "country",
+      "when": { "fact": "country.restricted", "op": "eq", "value": true },
+      "effect": { "type": "floor", "points": 90, "flag": "Restricted jurisdiction in the vendor's footprint: escalate to the CRO before renewal.", "escalate": true },
+      "rationale": "Jurisdictions marked restricted in the country table require executive sign-off."
+    },
+    {
+      "id": "CRY-002", "title": "Confidential or restricted data in a jurisdiction without a data protection regime", "target": "country",
+      "when": { "all": [
+        { "fact": "country.no_regime", "op": "eq", "value": true },
+        { "fact": "criticality.data_classification", "op": "in", "value": ["confidential", "restricted"] } ] },
+      "effect": { "type": "add", "points": 10 },
+      "rationale": "Sensitive data processed where data subjects have no statutory protection increases enforcement and breach exposure."
+    },
+    {
+      "id": "PRV-001", "title": "Special-category personal data without a DPA", "target": "privacy",
+      "when": { "all": [
+        { "fact": "privacy.special_categories", "op": "eq", "value": true },
+        { "fact": "privacy.has_dpa", "op": "eq", "value": false } ] },
+      "effect": { "type": "floor", "points": 85, "flag": "Special-category personal data is processed without a data processing agreement.", "escalate": true },
+      "rationale": "Health, biometric or children's data without processor terms is the highest privacy exposure in this ruleset.",
+      "references": ["GDPR-style processor terms (Art. 28 category)", "GDPR-style special categories (Art. 9 category)"]
+    },
+    {
+      "id": "PRV-002", "title": "Personal data sold or shared for advertising", "target": "privacy",
+      "when": { "all": [
+        { "fact": "privacy.sells_or_shares", "op": "eq", "value": true },
+        { "fact": "privacy.processes_personal_data", "op": "eq", "value": true } ] },
+      "effect": { "type": "add", "points": 10, "flag": "Vendor sells or shares personal data; confirm opt-out handling." },
+      "rationale": "Sale or sharing triggers consumer opt-out obligations in CCPA-style regimes.",
+      "references": ["CCPA-style sale / share category"]
+    },
+    {
+      "id": "PRV-003", "title": "Cross-border transfer without a transfer mechanism", "target": "privacy",
+      "when": { "all": [
+        { "fact": "privacy.processes_personal_data", "op": "eq", "value": true },
+        { "fact": "privacy.transfer_gap", "op": "eq", "value": true } ] },
+      "effect": { "type": "flag", "flag": "Personal data goes to a jurisdiction without a comprehensive regime and no transfer mechanism is on file." },
+      "rationale": "Points are already applied in the safeguard factors; the rule raises the issue for the privacy office.",
+      "references": ["GDPR-style international transfer category (Chapter V)"]
+    },
+    {
+      "id": "CNT-001", "title": "Expired contract while vendor holds sensitive data", "target": "contract",
+      "when": { "all": [
+        { "fact": "contract.status", "op": "eq", "value": "expired" },
+        { "fact": "criticality.data_classification", "op": "in", "value": ["confidential", "restricted"] } ] },
+      "effect": { "type": "floor", "points": 80, "flag": "Contract has expired but the vendor still holds confidential data.", "escalate": true },
+      "rationale": "Without a live contract the security and data protection terms may not be enforceable."
+    },
+    {
+      "id": "CNT-002", "title": "Renewal within 90 days and contract review not approved", "target": "contract",
+      "when": { "all": [
+        { "fact": "contract.days_to_renewal", "op": "lte", "value": 90 },
+        { "fact": "contract.days_to_renewal", "op": "gte", "value": 0 },
+        { "fact": "contract.review_status", "op": "ne", "value": "approved" } ] },
+      "effect": { "type": "add", "points": 5, "flag": "Renewal is due within 90 days and the contract review is not approved." },
+      "rationale": "Negotiating leverage is highest before renewal; unresolved reviews should be closed first."
+    },
+    {
+      "id": "CNT-003", "title": "Tier 1 vendor without a right-to-audit clause", "target": "contract",
+      "when": { "all": [
+        { "fact": "tier", "op": "eq", "value": 1 },
+        { "fact": "contract.missing_clauses", "op": "contains", "value": "right_to_audit" } ] },
+      "effect": { "type": "add", "points": 10 },
+      "rationale": "Critical vendors must be auditable on request."
+    },
+    {
+      "id": "CTL-001", "title": "MFA / access control not implemented for an integrated vendor", "target": "controls",
+      "when": { "all": [
+        { "fact": "criticality.integration", "op": "in", "value": ["api", "network"] },
+        { "fact": "controls.access_control", "op": "in", "value": ["missing", "partial", "not_assessed"] } ] },
+      "effect": { "type": "add", "points": 15 },
+      "rationale": "Weak access control at an integrated vendor is a direct path into our environment."
+    },
+    {
+      "id": "CTL-002", "title": "No current independent assurance for a Tier 1 or Tier 2 vendor", "target": "controls",
+      "when": { "all": [
+        { "fact": "tier", "op": "lte", "value": 2 },
+        { "fact": "assurance.has_current_report", "op": "eq", "value": false } ] },
+      "effect": { "type": "add", "points": 10 },
+      "rationale": "Self-attested questionnaires are not sufficient on their own for critical vendors (SOC 2 Type II or ISO/IEC 27001 expected)."
+    },
+    {
+      "id": "CTL-003", "title": "Reassessment overdue for the vendor's tier", "target": "controls",
+      "when": { "fact": "assurance.reassessment_overdue", "op": "eq", "value": true },
+      "effect": { "type": "add", "points": 5, "flag": "Questionnaire is older than the reassessment interval for this tier." },
+      "rationale": "Control answers decay; tier sets the reassessment cadence."
+    },
+    {
+      "id": "FND-001", "title": "Open critical findings", "target": "residual",
+      "when": { "fact": "findings.critical", "op": "gte", "value": 1 },
+      "effect": { "type": "add", "points": 8, "flag": "Open critical findings with this vendor." },
+      "rationale": "Known, unremediated critical weaknesses raise residual risk directly."
+    },
+    {
+      "id": "RES-001", "title": "Tier 1 vendor with a large control gap rates at least High", "target": "residual",
+      "when": { "all": [
+        { "fact": "tier", "op": "eq", "value": 1 },
+        { "fact": "score.controls", "op": "gte", "value": 50 } ] },
+      "effect": { "type": "floor", "points": 45 },
+      "rationale": "Protects against weighted averages hiding a weak critical vendor."
+    },
+    {
+      "id": "RES-002", "title": "Restricted jurisdiction escalation", "target": "residual",
+      "when": { "fact": "country.restricted", "op": "eq", "value": true },
+      "effect": { "type": "floor", "points": 65 },
+      "rationale": "A restricted jurisdiction rates the vendor Critical until the CRO accepts or remediates the risk."
+    },
+    {
+      "id": "RES-003", "title": "Expired contract with sensitive data rates at least High", "target": "residual",
+      "when": { "all": [
+        { "fact": "contract.status", "op": "eq", "value": "expired" },
+        { "fact": "criticality.data_classification", "op": "in", "value": ["confidential", "restricted"] } ] },
+      "effect": { "type": "floor", "points": 45 },
+      "rationale": "Until the contract is renewed or the data is returned, the relationship is rated High."
+    }
+  ]
+}
